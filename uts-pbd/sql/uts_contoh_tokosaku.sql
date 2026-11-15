@@ -10,6 +10,13 @@
 --
 -- Berkas ini memakai database baru agar tidak mengganggu database
 -- latihan praktikum. Tidak ada DROP, TRUNCATE, DELETE, atau UPDATE.
+--
+-- Cara menjalankan di phpMyAdmin (tab SQL): jalankan CREATE DATABASE
+-- (Bagian 1) lebih dulu, klik database pada panel kiri, lalu jalankan
+-- Bagian 2 sampai 4 pada tab SQL milik database tersebut. Jika seluruh
+-- berkas ditempel pada tab SQL halaman utama, phpMyAdmin menampilkan
+-- "Error #1046 No database selected" setelah baris CREATE DATABASE dan
+-- USE, walaupun tabel tetap terbentuk.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------

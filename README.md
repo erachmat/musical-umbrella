@@ -33,6 +33,6 @@ NODE_PATH=$(npm root -g) node ../../tools/md2docx.js DM099_Praktikum_5_ERD_ke_Ta
 |---|---|
 | `uts-pbd/Contoh_Jawaban_UTS_PBD_DM099.docx` (dan `contoh-jawaban-uts-pbd.md`) | Contoh jawaban enam soal UTS dengan kasus Toko Saku, usulan rubrik per soal, kesalahan yang sering muncul, dan catatan untuk penyusun soal |
 | `uts-pbd/sql/uts_contoh_tokosaku.sql` | SQL lengkap soal 5: enam tabel, data contoh, dan query pemeriksaan (diuji pada MariaDB 10.11.14) |
-| `uts-pbd/gambar/gambar-1-erd.png` | ERD Crow's Foot untuk soal 4 |
+| `uts-pbd/gambar/` | ERD Crow's Foot (soal 4) dan enam tangkapan layar asli phpMyAdmin 5.2.2 (soal 5 dan 6) |
 
 `tools/md2docx.js` kini juga dapat membuat dokumen tanpa sampul (berkas `.md` tanpa garis `---`), dengan daftar poin dan judul tengah (`%%`, `%%%`).

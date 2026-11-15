@@ -9,7 +9,7 @@ Soal 2 dan 3 merujuk pada "data mentah" dan "sistem" milik masing-masing kelompo
 - Setiap soal berisi tiga bagian: contoh jawaban, poin yang harus ada (dasar penilaian), dan kesalahan yang sering muncul.
 - Pembagian skor pada tiap soal adalah usulan rubrik dengan jumlah sesuai bobot soal. Dosen bebas menyesuaikannya.
 - Seluruh SQL sudah dijalankan pada MariaDB 10.11.14. Hasil yang ditampilkan berasal dari hasil jalannya, bukan ketikan manual.
-- Tangkapan layar pada soal 5 dan 6 harus diambil mahasiswa dari phpMyAdmin pada XAMPP masing-masing. Dokumen ini menyebut isi yang harus tampak, tidak menyediakan gambarnya.
+- Contoh tangkapan layar pada soal 5 dan 6 diambil dari phpMyAdmin 5.2.2 dengan MariaDB 10.11.14. Tampilan pada XAMPP di laboratorium dapat sedikit berbeda menurut versi dan bahasa antarmuka. Mahasiswa tetap mengambil tangkapan layar dari komputernya sendiri.
 - Berkas SQL lengkap tersedia terpisah pada `sql/uts_contoh_tokosaku.sql`.
 
 | **Soal** | **Topik** | **CPMK** | **Bobot** |
@@ -292,13 +292,19 @@ Tabel dibuat dari induk ke anak, karena Foreign Key hanya dapat merujuk tabel ya
 | 5 | sales | Merujuk customers. |
 | 6 | sale_items | Merujuk sales dan products, sehingga dibuat paling akhir. |
 
-Buat database lalu pilih database tersebut.
+Cara menjalankan di phpMyAdmin:
+
+1. Buka tab SQL pada halaman utama phpMyAdmin, lalu jalankan perintah CREATE DATABASE berikut.
+2. Klik database `uts_pbd_tokosaku` pada panel kiri, sehingga namanya tampak pada bagian atas halaman.
+3. Buka tab SQL milik database tersebut, tempelkan keenam perintah CREATE TABLE di bawah, lalu klik Go.
+4. Periksa bahwa setiap tabel menampilkan pesan sukses berwarna hijau.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS uts_pbd_tokosaku
   DEFAULT CHARACTER SET utf8mb4;
-USE uts_pbd_tokosaku;
 ```
+
+Jangan menempelkan CREATE DATABASE dan USE bersama CREATE TABLE pada tab SQL halaman utama. Tabel tetap terbentuk, tetapi phpMyAdmin menampilkan pesan "Error #1046 No database selected" setelah kedua baris itu, sehingga tangkapan layar terlihat seperti gagal. Pada klien baris perintah, jalankan `USE uts_pbd_tokosaku;` sebagai pengganti langkah 2.
 
 Tabel 1 sampai 3.
 
@@ -421,13 +427,37 @@ Pengujian singkat (nilai tambah, tidak wajib): tiga INSERT berikut sengaja dibua
 | INSERT INTO sale_items VALUES (1, 3, 0, 4000.00); | Error 4025, CONSTRAINT ck_items_qty failed | ck_items_qty |
 | INSERT INTO sale_items VALUES (1, 1, 1, 5000.00); | Error 1062, Duplicate entry '1-1' for key 'PRIMARY' | PRIMARY KEY gabungan |
 
-Tangkapan layar yang harus dilampirkan:
+Tangkapan layar yang harus dilampirkan, lengkap dengan contohnya (diambil dari phpMyAdmin 5.2.2):
 
-1. Tab SQL setelah perintah CREATE dijalankan, dengan pesan sukses dan nama database terlihat.
-2. Hasil `SHOW TABLES` (atau panel kiri phpMyAdmin) yang menampilkan keenam tabel.
-3. Tab Structure atau hasil `DESCRIBE` untuk setiap tabel, yang menunjukkan tipe data, kolom Null, dan kolom Key (PRI, UNI, MUL).
-4. Hasil `SHOW CREATE TABLE sale_items` yang memperlihatkan dua FOREIGN KEY dan dua CHECK.
-5. Hasil SELECT data contoh (subtotal dan total bayar) sebagai bukti tabel dapat dipakai.
+1. Tab SQL setelah perintah CREATE TABLE dijalankan. Setiap tabel menampilkan pesan sukses hijau, dan nama database terlihat pada bagian atas serta panel kiri.
+
+![Enam perintah CREATE TABLE berhasil dijalankan](gambar/gambar-2-ddl-sukses.png)
+
+*Gambar 2. Enam perintah CREATE TABLE berhasil dijalankan pada database uts_pbd_tokosaku.*
+
+2. Daftar tabel pada tab Structure milik database (atau hasil `SHOW TABLES`) yang menampilkan keenam tabel dengan engine InnoDB.
+
+![Daftar enam tabel pada database](gambar/gambar-3-daftar-tabel.png)
+
+*Gambar 3. Daftar enam tabel pada tab Structure database. Kolom Rows menunjukkan data contoh sudah masuk.*
+
+3. Struktur setiap tabel, yang menunjukkan tipe data, kolom Null, dan kunci. Pada tab Structure, kolom PRIMARY KEY ditandai ikon kunci (pada sale_items ada dua kolom karena kuncinya gabungan), dan daftar Indexes di bawah tabel memuat PRIMARY serta indeks `fk_items_product`. Hasil `DESCRIBE` menampilkan kolom Key berisi PRI, UNI, atau MUL.
+
+![Struktur tabel sale_items](gambar/gambar-4-struktur-sale-items.png)
+
+*Gambar 4. Struktur tabel sale_items pada tab Structure.*
+
+4. Hasil `SHOW CREATE TABLE sale_items` yang memperlihatkan dua FOREIGN KEY dan dua CHECK. Secara bawaan phpMyAdmin memotong definisi ("CREATE TABLE sale_items ( sale_id int(10) un..."). Klik Extra options, pilih Full texts, lalu klik Go agar seluruh definisi tampil.
+
+![Definisi lengkap tabel sale_items](gambar/gambar-5-show-create-sale-items.png)
+
+*Gambar 5. Hasil SHOW CREATE TABLE sale_items dengan opsi Full texts.*
+
+5. Hasil SELECT data contoh (subtotal dan total bayar) sebagai bukti tabel dapat dipakai. Peringatan kuning "Current selection does not contain a unique column" pada hasil query gabungan itu normal dan dapat diabaikan.
+
+![Hasil query subtotal dan total bayar](gambar/gambar-6-hasil-select.png)
+
+*Gambar 6. Hasil query subtotal per item dan total bayar per nota.*
 
 Setiap tangkapan layar harus memuat perintah atau menu, nama database, dan hasilnya. Pastikan tidak ada kata sandi atau data pribadi yang tampak.
 
@@ -447,6 +477,8 @@ Setiap tangkapan layar harus memuat perintah atau menu, nama database, dan hasil
 |---|---|
 | Error 1005 (errno 150, Foreign key constraint is incorrectly formed) saat membuat tabel anak | Empat penyebab menghasilkan pesan yang sama: (1) tabel induk belum dibuat, (2) tipe kolom FK berbeda dengan kolom induk, misalnya INT dan INT UNSIGNED, (3) kolom induk bukan PRIMARY KEY atau UNIQUE, (4) tabel induk bukan InnoDB. Periksa keempatnya berurutan. |
 | Error 1046, No database selected | Database belum dipilih. Pilih database pada panel kiri atau jalankan USE. |
+| Error #1046 muncul setelah baris CREATE DATABASE dan USE, padahal tabel terbentuk | Seluruh skrip dijalankan dari tab SQL halaman utama. Hindari dengan membuat database lebih dulu, memilihnya pada panel kiri, lalu menjalankan CREATE TABLE pada tab SQL milik database tersebut. |
+| Hasil SHOW CREATE TABLE terpotong dan tidak memperlihatkan FOREIGN KEY | phpMyAdmin menampilkan sebagian teks secara bawaan. Klik Extra options, pilih Full texts, lalu klik Go. |
 | Error 1062, Duplicate entry | ID, SKU, atau nomor nota sudah ada, biasanya karena INSERT dijalankan dua kali. Periksa isi tabel sebelum mengulang. |
 | CHECK tidak menolak nilai yang salah | Server tidak menjalankan CHECK, misalnya pada MySQL versi lama. Catat hasil VERSION() dan laporkan, jangan menghapus baris uji. |
 | Satu tabel berisi seluruh kolom data mentah | Tabel belum dipecah menjadi entitas. Kembali ke soal 2 dan 3. |
@@ -457,9 +489,9 @@ Setiap tangkapan layar harus memuat perintah atau menu, nama database, dan hasil
 
 Langkah mengambil tangkapan layar:
 
-1. Buka phpMyAdmin pada XAMPP, lalu pilih database `uts_pbd_tokosaku` pada panel kiri.
-2. Buka tab Designer. Jika tab tidak tampak karena layar sempit, buka menu More atau Lainnya.
-3. Pastikan keenam tabel tampil. Geser kotak tabel agar tidak bertumpuk sehingga setiap garis relasi terbaca.
+1. Buka phpMyAdmin pada XAMPP, lalu klik database `uts_pbd_tokosaku` pada panel kiri.
+2. Buka tab Designer. Pada layar selebar sekitar 1300 piksel, tab ini berada di dalam menu More.
+3. Saat pertama dibuka, kotak-kotak tabel bertumpuk. Seret judul setiap kotak tabel ke tempat kosong sampai keenam tabel terlihat utuh dan tidak ada yang saling menutupi.
 4. Periksa bahwa garis relasi sesuai tabel berikut.
 5. Ambil tangkapan layar seluruh kanvas Designer, termasuk nama database. Lampirkan dan beri keterangan satu kalimat untuk setiap relasi.
 
@@ -472,6 +504,12 @@ Relasi yang harus tampak pada Designer:
 | sales | customer_id | customers | customer_id |
 | sale_items | sale_id | sales | sale_id |
 | sale_items | product_id | products | product_id |
+
+Contoh tangkapan layar yang benar:
+
+![Tampilan Designer setelah kotak tabel digeser](gambar/gambar-7-designer.png)
+
+*Gambar 7. Tampilan Designer setelah kotak tabel digeser. Setiap garis menghubungkan kolom Foreign Key pada tabel anak dengan Primary Key pada tabel induk, dan warnanya berbeda untuk setiap relasi.*
 
 Contoh keterangan untuk satu relasi: "Garis dari sale_items.product_id ke products.product_id menunjukkan bahwa setiap detail penjualan harus merujuk produk yang sudah tercatat."
 
