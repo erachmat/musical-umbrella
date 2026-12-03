@@ -36,3 +36,17 @@ NODE_PATH=$(npm root -g) node ../../tools/md2docx.js DM099_Praktikum_5_ERD_ke_Ta
 | `uts-pbd/gambar/` | ERD Crow's Foot (soal 4) dan enam tangkapan layar asli phpMyAdmin 5.2.2 (soal 5 dan 6) |
 
 `tools/md2docx.js` kini juga dapat membuat dokumen tanpa sampul (berkas `.md` tanpa garis `---`), dengan daftar poin dan judul tengah (`%%`, `%%%`).
+
+## Praktikum 7: Query Dasar pada Data Penjualan
+
+| Berkas | Untuk | Isi |
+|---|---|---|
+| `praktikum-07/modul/DM099_Praktikum_7_Query_Dasar_Penjualan.docx` (dan `.md` + `gambar/`) | Mahasiswa | Modul 12 halaman: SELECT, WHERE, ORDER BY, LIMIT, agregat, GROUP BY, HAVING, dan uji ONLY_FULL_GROUP_BY |
+| `praktikum-07/sql/P07_cek_awal.sql` | Mahasiswa | Pemeriksaan data praktikum 6 saat absensi |
+| `praktikum-07/sql/P07_pulihkan_p6.sql` | Mahasiswa | Memulihkan kondisi akhir praktikum 2 sampai 6, aman dijalankan ulang |
+| `praktikum-07/sql/P07_cek_mandiri.sql` | Mahasiswa | Pemeriksaan akhir 7 butir OK/BELUM |
+| `praktikum-07/sql/P07_uji_penolakan.sql` | Mahasiswa | Uji ONLY_FULL_GROUP_BY (error 1055) dan perbaikannya |
+| `praktikum-07/sql/P07_kunci_dosen.sql` | **Dosen saja** | Seluruh query modul dengan hasil yang diharapkan sebagai komentar |
+| `praktikum-07/lembar-dosen-p07.pdf` | Dosen | Lembar pegangan 1 halaman, termasuk kunci hasil |
+
+Semua berkas diuji pada MariaDB 10.11.14 dari kondisi akhir praktikum 6. Seluruh blok SQL modul dijalankan berurutan, dan hanya blok uji 2 yang menghasilkan error, sesuai rancangan.
