@@ -50,3 +50,17 @@ NODE_PATH=$(npm root -g) node ../../tools/md2docx.js DM099_Praktikum_5_ERD_ke_Ta
 | `praktikum-07/lembar-dosen-p07.pdf` | Dosen | Lembar pegangan 1 halaman, termasuk kunci hasil |
 
 Semua berkas diuji pada MariaDB 10.11.14 dari kondisi akhir praktikum 6. Seluruh blok SQL modul dijalankan berurutan, dan hanya blok uji 2 yang menghasilkan error, sesuai rancangan.
+
+## Praktikum 8: Update, Delete, dan Transaksi
+
+| Berkas | Untuk | Isi |
+|---|---|---|
+| `praktikum-08/modul/DM099_Praktikum_8_Update_Delete_Transaksi.docx` (dan `.md` + `gambar/`) | Mahasiswa | Modul 11 halaman: UPDATE aman, finalisasi nota dalam transaksi (COMMIT/ROLLBACK), DELETE anak lalu induk, ON UPDATE CASCADE vs RESTRICT |
+| `praktikum-08/sql/P08_cek_awal.sql` | Mahasiswa | Pemeriksaan data praktikum 7 saat absensi |
+| `praktikum-08/sql/P08_pulihkan_p7.sql` | Mahasiswa | Memulihkan kondisi akhir praktikum 2 sampai 7, aman dijalankan ulang |
+| `praktikum-08/sql/P08_cek_mandiri.sql` | Mahasiswa | Pemeriksaan akhir 6 butir OK/BELUM |
+| `praktikum-08/sql/P08_uji_penolakan.sql` | Mahasiswa | Tiga uji: DELETE induk (1451), salah ketik dalam transaksi (1690), ganti ID kategori yang dipakai products_v2 (1451) |
+| `praktikum-08/sql/P08_kunci_dosen.sql` | **Dosen saja** | Seluruh langkah normal dan latihan 4 dengan hasil yang diharapkan |
+| `praktikum-08/lembar-dosen-p08.pdf` | Dosen | Lembar pegangan 1 halaman, termasuk kunci hasil |
+
+Diuji pada MariaDB 10.11.14 dan phpMyAdmin 5.2.2 (sandbox): satu transaksi harus selesai dalam satu kali klik Go; transaksi yang dipecah ke dua klik Go hilang; DELETE tunggal memunculkan kotak konfirmasi phpMyAdmin.

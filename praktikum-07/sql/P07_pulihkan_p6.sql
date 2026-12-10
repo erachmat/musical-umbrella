@@ -4,8 +4,8 @@
 -- (categories, products, customers, products_v2, sales, dan sale_items)
 --
 -- KAPAN DIPAKAI
---   Hanya jika P06_cek_awal.sql menunjukkan tabel, data, atau aturan
---   praktikum 2-5 belum lengkap. Jika semua baris di cek awal sudah OK
+--   Hanya jika P07_cek_awal.sql menunjukkan tabel, data, atau aturan
+--   praktikum 2-6 belum lengkap. Jika semua baris di cek awal sudah OK
 --   atau INFO, JANGAN jalankan berkas ini.
 --
 -- AMAN DIJALANKAN ULANG
@@ -23,7 +23,7 @@
 -- CARA PAKAI
 --   1. Ganti nama database pada baris USE di bawah.
 --   2. Tempel seluruh isi berkas ke tab SQL phpMyAdmin, lalu klik Go.
---   3. Jalankan lagi P06_cek_awal.sql.
+--   3. Jalankan lagi P07_cek_awal.sql.
 --
 -- Struktur dan data sama dengan modul praktikum 2 sampai 6.
 -- =====================================================================
