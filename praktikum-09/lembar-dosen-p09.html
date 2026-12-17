@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lembar Dosen P9</title>
+<style>
+  @page { size: A4; margin: 9mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.3pt; line-height: 1.28; color: #111; margin: 0; }
+  h1 { font-size: 13pt; margin: 0; }
+  .sub { font-size: 8.6pt; color: #333; margin: 1mm 0 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.6pt solid #111; padding-bottom: 1.6mm; margin-bottom: 2.4mm; }
+  .isian { font-size: 8.6pt; text-align: right; line-height: 1.7; white-space: nowrap; padding-left: 4mm; }
+  h2 { font-size: 8.8pt; margin: 1.8mm 0 .8mm; text-transform: uppercase; letter-spacing: .3pt; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: .6pt solid #555; padding: .6mm 1.2mm; vertical-align: top; text-align: left; }
+  th { background: #e6e6e6; font-size: 8.2pt; }
+  td.jam { white-space: nowrap; font-weight: bold; width: 17mm; }
+  tr.demo td { background: #f3f3f3; }
+  code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 7.9pt; }
+  .proj { font-style: italic; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin: .3mm 0; }
+  .cols { display: flex; gap: 4mm; }
+  .cols > div { flex: 1; }
+  .box { border: .8pt solid #111; padding: 1.6mm 2.2mm; }
+  .cek { list-style: none; padding-left: 0; }
+  .cek li::before { content: "☐  "; }
+  .kutip { border-left: 2pt solid #111; padding: .8mm 2.4mm; margin: 0; }
+  .kaki { margin-top: 2.4mm; border-top: .8pt solid #111; padding-top: 1.4mm; font-size: 8.2pt; }
+  b.inti { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>Praktikum 9 · Join Antar Tabel</h1>
+    <p class="sub">DM099 Perancangan Basis Data · Lembar pegangan dosen · <span style="white-space:nowrap">Waktu efektif 75 menit (07.15–08.30)</span></p>
+  </div>
+  <div class="isian">Tanggal: ____________<br>Kelas/Ruang: ____________</div>
+</div>
+
+<div class="cols">
+  <div class="box">
+    <b>Malam sebelumnya</b>
+    <ul class="cek">
+      <li>Unggah <code>P09_cek_awal</code>, <code>P09_pulihkan_p8</code>, <code>P09_cek_mandiri</code>, dan modul</li>
+      <li><b>Jangan</b> unggah <code>P09_kunci_dosen.sql</code> ke LMS</li>
+      <li>Pasang Gambar 1 modul di slide pembuka</li>
+    </ul>
+  </div>
+  <div class="box">
+    <b>Sebelum 07.00 di komputer dosen</b>
+    <ul class="cek">
+      <li>Database demo <code>pbd_demo_p09</code>: ganti <code>USE</code>, jalankan <code>pulihkan_p8</code> lalu <code>cek_awal</code> → semua OK</li>
+      <li>Jangan jalankan langkah B dulu. Dewi dan P05 ditambahkan saat demo, agar kelas melihat Dewi muncul pada LEFT JOIN.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Alur kelas</h2>
+<table>
+  <tr><th>Jam</th><th style="width:50%">Dosen <span style="font-weight:normal">(<i>miring</i> = teks proyektor)</span></th><th>Mahasiswa</th></tr>
+  <tr>
+    <td class="jam">07.00–07.15</td>
+    <td><span class="proj">"Sudah absen? Jalankan <code>P09_cek_awal.sql</code>. Lihat tabel sales: pembelinya hanya berupa angka. Itu Bukti 1."</span></td>
+    <td>Cek awal (ganti <code>USE</code>!). INFO = langkah B sudah pernah dijalankan.</td>
+  </tr>
+  <tr>
+    <td class="jam">07.15–07.20</td>
+    <td>Tanya kelas: <i>"Siapa pembeli nota 604?"</i> Cocokkan angka 1 ke customers secara manual, lalu Gambar 1: ON, INNER, LEFT.</td>
+    <td>Baris "Kondisi akhir praktikum 8" BELUM → <code>P09_pulihkan_p8.sql</code>, lalu cek awal lagi.</td>
+  </tr>
+  <tr>
+    <td class="jam">07.20–07.25</td>
+    <td><b>Demo B</b> di database demo. <span class="proj">"Tambah Dewi dan P05. Jangan beri mereka nota."</span></td>
+    <td>Langkah B. Error 1062 = sudah pernah, lanjut.</td>
+  </tr>
+  <tr class="demo">
+    <td class="jam">07.25–07.30</td>
+    <td><b>Demo C2</b>: tambahkan JOIN satu per satu, tunjukkan jumlah baris tetap 8. Tunjuk pesan segitiga kuning: normal.</td>
+    <td>Menonton.</td>
+  </tr>
+  <tr>
+    <td class="jam">07.30–07.45</td>
+    <td><span class="proj">"C1, C2, C3. Catat jumlah baris setiap hasil. Target 07.45."</span></td>
+    <td>C1 (5), C2 (8), C3 (3). Bukti 2.</td>
+  </tr>
+  <tr>
+    <td class="jam">07.45–08.00</td>
+    <td><b>Demo D1</b> (3 menit): LEFT JOIN, lalu ganti INNER → Dewi hilang. <span class="proj">"Langkah D. Target 08.00."</span></td>
+    <td>D1, D2, D3. Bukti 3.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.00–08.15</td>
+    <td><span class="proj">"Langkah E. Uji 1 harus error. Uji 2 dan 3 TIDAK error: hitung barisnya."</span> Jam 08.08: bahas uji 3 (WHERE vs ON).</td>
+    <td>Uji 1, 2, 3 beserta perbaikannya. Bukti 4.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.15–08.20</td>
+    <td><span class="proj">"Jalankan <code>P09_cek_mandiri.sql</code>. Semua 6 baris harus OK."</span></td>
+    <td>Simpan <code>P09_normal.sql</code> dan <code>P09_uji_penolakan.sql</code>.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.20–08.30</td>
+    <td><b>Waktu cadangan.</b> <span class="proj">"Sudah 6/6 OK? Kerjakan latihan nomor 4 (COALESCE)."</span></td>
+    <td>Yang tertinggal menyelesaikan E.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.30–08.40</td>
+    <td>Pengumuman (di bawah).</td>
+    <td>Simpan berkas, matikan komputer, rapikan meja.</td>
+  </tr>
+</table>
+
+<h2>Kunci hasil (untuk dosen, jangan dibagikan)</h2>
+<table>
+  <tr><th style="width:24%">Langkah</th><th>Hasil yang harus muncul</th></tr>
+  <tr><td>B tambah data</td><td><i>1 row inserted</i> dua kali. Dijalankan ulang: <b>#1062</b> Duplicate entry</td></tr>
+  <tr><td>C1 nota + pelanggan</td><td>5 baris: 601 Rani, 602 Bima, 603 Nisa (FINAL), 604 Rani, 605 Bima. Dewi tidak muncul</td></tr>
+  <tr><td>C2 empat tabel</td><td>8 baris, jumlah subtotal 116000. Buku Tulis (P05) tidak muncul</td></tr>
+  <tr><td>C3 per kategori</td><td>Minuman 12 / 54000 · Roti 4 / 32000 · Alat Tulis 10 / 30000</td></tr>
+  <tr><td>D1 LEFT JOIN</td><td>6 baris, Dewi dengan <code>sale_id</code> NULL. Diganti INNER: 5 baris</td></tr>
+  <tr><td>D2 tanpa pasangan</td><td>Pelanggan 4 Dewi Sintetis · produk 5 P05 Buku Tulis</td></tr>
+  <tr><td>D3 jumlah nota</td><td>(hitung_baris, jumlah_nota): Rani 2, 2 · Bima 2, 2 · Nisa 1, 1 · Dewi <b>1, 0</b></td></tr>
+  <tr><td>Uji 1 (E1)</td><td><b>#1052</b> Column 'unit_price' ... is ambiguous (<i>in field list</i> atau <i>in SELECT</i>, tergantung versi). Perbaikan <code>si.unit_price</code>: 8 baris</td></tr>
+  <tr><td>Uji 2 (E2)</td><td>Tanpa error, <b>20 baris</b> (5 nota × 4 pelanggan). Dengan ON: 5 baris</td></tr>
+  <tr><td>Uji 3 (E3)</td><td>Tanpa error, <b>4 baris</b>, Nisa dan Dewi hilang. Syarat status di ON: 6 baris</td></tr>
+  <tr><td>Latihan 4</td><td>P01 6 · P02 4 · P03 6 · P04 10 · P05 <b>0</b> (dengan COALESCE)</td></tr>
+  <tr><td>Cek mandiri akhir</td><td>6/6 OK; butir 5 "C2 harus 8 baris", butir 6 "D1 harus 6 baris; tanpa nota: Dewi Sintetis"</td></tr>
+</table>
+
+<h2>Pengumuman 08.30</h2>
+<p class="kutip">"Laporan dikumpulkan paling lambat <b>______________</b>. Isinya Bukti 1–4, lima jawaban latihan, tiga refleksi, dan catatan kendala. Nomor 1, 2, 3, 5, lembar kerja, dan refleksi dikerjakan di rumah. Pastikan dua berkas .sql tersimpan dan diawali <code>USE</code> sebelum komputer dimatikan. Materi minggu depan: <b>______________</b>."</p>
+
+<div class="kaki">
+  <b>Berkas:</b> <code>P09_cek_awal.sql</code> (07.00) · <code>P09_pulihkan_p8.sql</code> (hanya jika cek awal belum OK) · <code>P09_cek_mandiri.sql</code> (08.15)<br>
+  <b class="inti">Kunci hari ini: hitung baris hasil JOIN sebelum memakainya. Uji 2 dan uji 3 tidak ditolak database, tetapi hasilnya salah.</b>
+</div>
+
+</body>
+</html>

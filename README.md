@@ -64,3 +64,18 @@ Semua berkas diuji pada MariaDB 10.11.14 dari kondisi akhir praktikum 6. Seluruh
 | `praktikum-08/lembar-dosen-p08.pdf` | Dosen | Lembar pegangan 1 halaman, termasuk kunci hasil |
 
 Diuji pada MariaDB 10.11.14 dan phpMyAdmin 5.2.2 (sandbox): satu transaksi harus selesai dalam satu kali klik Go; transaksi yang dipecah ke dua klik Go hilang; DELETE tunggal memunculkan kotak konfirmasi phpMyAdmin.
+
+## Praktikum 9: Join Antar Tabel
+
+| Berkas | Untuk | Isi |
+|---|---|---|
+| `praktikum-09/modul/DM099_Praktikum_9_Join_Antar_Tabel.docx` (dan `.md` + `gambar/`) | Mahasiswa | Modul 11 halaman: INNER JOIN dua sampai empat tabel, JOIN dengan GROUP BY, LEFT JOIN dan IS NULL, COUNT(*) vs COUNT(kolom), serta tiga JOIN yang keliru |
+| `praktikum-09/sql/P09_cek_awal.sql` | Mahasiswa | Pemeriksaan data praktikum 8 dan empat foreign key yang diikuti JOIN |
+| `praktikum-09/sql/P09_pulihkan_p8.sql` | Mahasiswa | Memulihkan kondisi akhir praktikum 2 sampai 8, aman dijalankan ulang. Langkah B dan C1 praktikum 8 diulang dengan pengaman |
+| `praktikum-09/sql/P09_cek_mandiri.sql` | Mahasiswa | Pemeriksaan akhir 6 butir OK/BELUM, termasuk jumlah baris yang benar untuk C2 dan D1 |
+| `praktikum-09/sql/P09_uji_penolakan.sql` | Mahasiswa | Uji 1 kolom ambigu (1052), uji 2 JOIN tanpa ON (20 baris), uji 3 syarat tabel kanan di WHERE (4 baris), beserta perbaikannya |
+| `praktikum-09/sql/P09_kunci_dosen.sql` | **Dosen saja** | Seluruh query modul, perbaikan uji, dan latihan 4 dengan hasil yang diharapkan |
+| `praktikum-09/lembar-dosen-p09.pdf` | Dosen | Lembar pegangan 1 halaman, termasuk kunci hasil |
+| `praktikum-09/unduh/DM099_Praktikum_9_paket_mahasiswa.zip` | Mahasiswa | Modul dan empat berkas SQL mahasiswa (tanpa kunci) |
+
+Diuji pada MariaDB 10.11.14 dari kondisi akhir praktikum 8, dengan dan tanpa `ONLY_FULL_GROUP_BY`. Semua blok SQL modul dijalankan berurutan; hanya uji 1 yang error. Pemulihan diuji dari database kosong dan dari kondisi akhir praktikum 7. Di phpMyAdmin 5.2.2 (sandbox), setiap hasil JOIN memunculkan pesan "Current selection does not contain a unique column"; pesan ini normal dan sudah dijelaskan di modul.
