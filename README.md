@@ -4,7 +4,7 @@ Setiap praktikum memiliki pola yang sama:
 
 1. Jadwal ditulis untuk waktu efektif 75 menit (07.15–08.30), bukan 100 menit.
 2. `cek_awal`: pemeriksaan awal yang dijalankan mahasiswa saat absensi.
-3. `pulihkan`: memulihkan kondisi akhir praktikum sebelumnya tanpa DROP/DELETE/UPDATE, aman dijalankan ulang.
+3. `pulihkan`: memulihkan kondisi akhir praktikum sebelumnya tanpa DROP/DELETE, aman dijalankan ulang. Sampai P8 tanpa UPDATE; mulai P9, UPDATE hanya dipakai untuk mengulang langkah praktikum sebelumnya dengan pengaman.
 4. `cek_mandiri`: pemeriksaan akhir OK/BELUM beserta tindakan, menggantikan antrean "minta dosen memeriksa".
 5. Pertanyaan konsep dan refleksi dikerjakan di rumah.
 
