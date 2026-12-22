@@ -79,3 +79,18 @@ Diuji pada MariaDB 10.11.14 dan phpMyAdmin 5.2.2 (sandbox): satu transaksi harus
 | `praktikum-09/unduh/DM099_Praktikum_9_paket_mahasiswa.zip` | Mahasiswa | Modul dan empat berkas SQL mahasiswa (tanpa kunci) |
 
 Diuji pada MariaDB 10.11.14 dari kondisi akhir praktikum 8, dengan dan tanpa `ONLY_FULL_GROUP_BY`. Semua blok SQL modul dijalankan berurutan; hanya uji 1 yang error. Pemulihan diuji dari database kosong dan dari kondisi akhir praktikum 7. Di phpMyAdmin 5.2.2 (sandbox), setiap hasil JOIN memunculkan pesan "Current selection does not contain a unique column"; pesan ini normal dan sudah dijelaskan di modul.
+
+## Praktikum 10: Subquery dan View
+
+| Berkas | Untuk | Isi |
+|---|---|---|
+| `praktikum-10/modul/DM099_Praktikum_10_Subquery_dan_View.docx` (dan `.md` + `gambar/`) | Mahasiswa | Modul 12 halaman: subquery skalar, IN, NOT EXISTS, subquery di FROM, view rincian dan total nota, view yang selalu mengikuti data (transaksi + ROLLBACK), serta tiga uji penolakan |
+| `praktikum-10/sql/P10_cek_awal.sql` | Mahasiswa | Pemeriksaan data praktikum 9 dan status kedua view |
+| `praktikum-10/sql/P10_pulihkan_p9.sql` | Mahasiswa | Memulihkan kondisi akhir praktikum 2 sampai 9, aman dijalankan ulang. View tidak dibuat |
+| `praktikum-10/sql/P10_cek_mandiri.sql` | Mahasiswa | Pemeriksaan akhir 6 butir OK/BELUM. Tidak error walaupun view belum dibuat |
+| `praktikum-10/sql/P10_uji_penolakan.sql` | Mahasiswa | Uji 1 subquery lebih dari satu baris (1242), uji 2 CREATE VIEW dua kali (1050), uji 3 UPDATE view agregat (1288), beserta perbaikannya |
+| `praktikum-10/sql/P10_kunci_dosen.sql` | **Dosen saja** | Seluruh query modul, perbaikan uji, dan latihan 4 dengan hasil yang diharapkan |
+| `praktikum-10/lembar-dosen-p10.pdf` | Dosen | Lembar pegangan 1 halaman, termasuk kunci hasil |
+| `praktikum-10/unduh/DM099_Praktikum_10_paket_mahasiswa.zip` | Mahasiswa | Modul dan empat berkas SQL mahasiswa (tanpa kunci) |
+
+Diuji pada MariaDB 10.11.14 dari kondisi akhir praktikum 9, dengan dan tanpa `ONLY_FULL_GROUP_BY`. Semua blok SQL modul dijalankan berurutan; hanya tiga blok uji yang error. Pemulihan diuji dari database kosong dan dari kondisi akhir praktikum 7. Di phpMyAdmin 5.2.2 (sandbox): CREATE VIEW hanya menampilkan "MySQL returned an empty result set"; hasil SELECT dari view JOIN menampilkan tautan Edit, Copy, dan Delete yang dapat mengubah tabel asli, sehingga modul melarang mahasiswa mengkliknya. Subquery di FROM tanpa alias menghasilkan error berbeda (MySQL 1248, MariaDB 1064), sehingga tidak dijadikan uji.

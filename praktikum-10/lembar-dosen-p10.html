@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lembar Dosen P10</title>
+<style>
+  @page { size: A4; margin: 9mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.3pt; line-height: 1.28; color: #111; margin: 0; }
+  h1 { font-size: 13pt; margin: 0; }
+  .sub { font-size: 8.6pt; color: #333; margin: 1mm 0 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.6pt solid #111; padding-bottom: 1.6mm; margin-bottom: 2.4mm; }
+  .isian { font-size: 8.6pt; text-align: right; line-height: 1.7; white-space: nowrap; padding-left: 4mm; }
+  h2 { font-size: 8.8pt; margin: 1.8mm 0 .8mm; text-transform: uppercase; letter-spacing: .3pt; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: .6pt solid #555; padding: .6mm 1.2mm; vertical-align: top; text-align: left; }
+  th { background: #e6e6e6; font-size: 8.2pt; }
+  td.jam { white-space: nowrap; font-weight: bold; width: 17mm; }
+  tr.demo td { background: #f3f3f3; }
+  code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 7.9pt; }
+  .proj { font-style: italic; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin: .3mm 0; }
+  .cols { display: flex; gap: 4mm; }
+  .cols > div { flex: 1; }
+  .box { border: .8pt solid #111; padding: 1.6mm 2.2mm; }
+  .cek { list-style: none; padding-left: 0; }
+  .cek li::before { content: "☐  "; }
+  .kutip { border-left: 2pt solid #111; padding: .8mm 2.4mm; margin: 0; }
+  .kaki { margin-top: 2.4mm; border-top: .8pt solid #111; padding-top: 1.4mm; font-size: 8.2pt; }
+  b.inti { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>Praktikum 10 · Subquery dan View</h1>
+    <p class="sub">DM099 Perancangan Basis Data · Lembar pegangan dosen · <span style="white-space:nowrap">Waktu efektif 75 menit (07.15–08.30)</span></p>
+  </div>
+  <div class="isian">Tanggal: ____________<br>Kelas/Ruang: ____________</div>
+</div>
+
+<div class="cols">
+  <div class="box">
+    <b>Malam sebelumnya</b>
+    <ul class="cek">
+      <li>Unggah <code>P10_cek_awal</code>, <code>P10_pulihkan_p9</code>, <code>P10_cek_mandiri</code>, dan modul</li>
+      <li><b>Jangan</b> unggah <code>P10_kunci_dosen.sql</code> ke LMS</li>
+      <li>Pasang Gambar 1 modul di slide pembuka</li>
+    </ul>
+  </div>
+  <div class="box">
+    <b>Sebelum 07.00 di komputer dosen</b>
+    <ul class="cek">
+      <li>Database demo <code>pbd_demo_p10</code>: ganti <code>USE</code>, jalankan <code>pulihkan_p9</code> lalu <code>cek_awal</code> → semua OK</li>
+      <li>Jangan buat view dulu. View dibuat saat demo D1, agar kelas melihat kelompok <b>Views</b> muncul di panel kiri.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Alur kelas</h2>
+<table>
+  <tr><th>Jam</th><th style="width:50%">Dosen <span style="font-weight:normal">(<i>miring</i> = teks proyektor)</span></th><th>Mahasiswa</th></tr>
+  <tr>
+    <td class="jam">07.00–07.15</td>
+    <td><span class="proj">"Sudah absen? Jalankan <code>P10_cek_awal.sql</code>. Lihat kolom Table_type: semuanya BASE TABLE. Itu Bukti 1."</span></td>
+    <td>Cek awal (ganti <code>USE</code>!). INFO = view sudah pernah dibuat.</td>
+  </tr>
+  <tr>
+    <td class="jam">07.15–07.20</td>
+    <td>Tanya kelas: <i>"Produk mana yang harganya di atas rata-rata?"</i> Hitung 5200 di papan, lalu Gambar 1: subquery mengerjakan hal yang sama.</td>
+    <td>STATUS BELUM → <code>P10_pulihkan_p9.sql</code>, lalu cek awal lagi.</td>
+  </tr>
+  <tr class="demo">
+    <td class="jam">07.20–07.30</td>
+    <td><b>Demo B1</b> (3 menit): AVG dulu, lalu subquery. <span class="proj">"Langkah B. Target 07.30."</span></td>
+    <td>B1, B2.</td>
+  </tr>
+  <tr class="demo">
+    <td class="jam">07.30–07.45</td>
+    <td><b>Demo C1</b> (3 menit): IN = Rani 1 baris, JOIN = 2 baris. <span class="proj">"Langkah C. Target 07.45."</span></td>
+    <td>C1, C2, C3. Bukti 2.</td>
+  </tr>
+  <tr class="demo">
+    <td class="jam">07.45–08.00</td>
+    <td><b>Demo D1</b> (4 menit): pesan <i>empty result set</i> normal, <code>SHOW FULL TABLES</code>, kelompok Views. Tunjuk Edit/Copy/Delete: <b>jangan diklik</b>. <span class="proj">"D3 dalam SATU klik Go. Target 08.00."</span></td>
+    <td>D1, D2, D3. Bukti 3.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.00–08.15</td>
+    <td><span class="proj">"Langkah E. Ketiga uji HARUS error. Catat nomornya, lalu perbaiki."</span> Jam 08.08: bahas uji 2 (CREATE OR REPLACE, bukan DROP VIEW).</td>
+    <td>Uji 1, 2, 3 beserta perbaikannya. Bukti 4.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.15–08.20</td>
+    <td><span class="proj">"Jalankan <code>P10_cek_mandiri.sql</code>. Gulir melewati pesan <i>empty result set</i>. Semua 6 baris harus OK."</span></td>
+    <td>Simpan <code>P10_normal.sql</code> dan <code>P10_uji_penolakan.sql</code>.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.20–08.30</td>
+    <td><b>Waktu cadangan.</b> <span class="proj">"Sudah 6/6 OK? Kerjakan latihan nomor 4 (v_total_kategori)."</span></td>
+    <td>Yang tertinggal menyelesaikan E.</td>
+  </tr>
+  <tr>
+    <td class="jam">08.30–08.40</td>
+    <td>Pengumuman (di bawah).</td>
+    <td>Simpan berkas, matikan komputer, rapikan meja.</td>
+  </tr>
+</table>
+
+<h2>Kunci hasil (untuk dosen, jangan dibagikan)</h2>
+<table>
+  <tr><th style="width:22%">Langkah</th><th>Hasil yang harus muncul</th></tr>
+  <tr><td>B1 dan B2</td><td>AVG harga 5200 → P02 Roti Cokelat 8000, P05 Buku Tulis 6000 · MAX: nota 605 Pensil Uji 10</td></tr>
+  <tr><td>C1 IN vs JOIN</td><td>IN: 1 baris (Rani) · JOIN: 2 baris (Rani, nota 601 dan 604)</td></tr>
+  <tr><td>C2 dan C3</td><td>NOT EXISTS: P05 Buku Tulis · NOT IN: Dewi · rata-rata total nota <b>23200.00</b></td></tr>
+  <tr><td>D1 view rincian</td><td>CREATE VIEW: <i>MySQL returned an empty result set</i> · 8 baris · SHOW FULL TABLES: 6 BASE TABLE + VIEW</td></tr>
+  <tr><td>D2 view total</td><td>601 18000 · 602 5000 · 603 34000 · 604 24000 · 605 35000. Di atas rata-rata: 605, 603, 604</td></tr>
+  <tr><td>D3 transaksi</td><td>Di dalam transaksi total 602 = 15000. Setelah ROLLBACK = 5000</td></tr>
+  <tr><td>Uji 1 (E1)</td><td><b>#1242</b> Subquery returns more than 1 row. Perbaikan IN: 601, 602, 603, 605</td></tr>
+  <tr><td>Uji 2 (E2)</td><td><b>#1050</b> Table 'v_rincian_nota' already exists. CREATE OR REPLACE VIEW: 10 kolom, 8 baris</td></tr>
+  <tr><td>Uji 3 (E3)</td><td><b>#1288</b> ... of the UPDATE is not updatable. Total 602 tetap 5000</td></tr>
+  <tr><td>Latihan 1</td><td>Teh Botol 7000 → rata-rata 5600 → P02 8000, P01 7000, P05 6000</td></tr>
+  <tr><td>Latihan 4</td><td>Minuman 54000 · Roti 32000 · Alat Tulis 30000. Di atas rata-rata (38666.67): Minuman</td></tr>
+  <tr><td>Cek mandiri akhir</td><td>6/6 OK. Butir 1, 3, 4, 6 CEK bersamaan = UPDATE D3 tanpa transaksi: jangan diperbaiki mahasiswa</td></tr>
+</table>
+
+<h2>Pengumuman 08.30</h2>
+<p class="kutip">"Laporan dikumpulkan paling lambat <b>______________</b>. Isinya Bukti 1–4, lima jawaban latihan, tiga refleksi, dan catatan kendala. Nomor 1, 2, 3, 5, lembar kerja, dan refleksi dikerjakan di rumah. Pastikan dua berkas .sql tersimpan dan diawali <code>USE</code> sebelum komputer dimatikan. Materi minggu depan: <b>______________</b>."</p>
+
+<div class="kaki">
+  <b>Berkas:</b> <code>P10_cek_awal.sql</code> (07.00) · <code>P10_pulihkan_p9.sql</code> (hanya jika cek awal belum OK) · <code>P10_cek_mandiri.sql</code> (08.15)<br>
+  <b class="inti">Kunci hari ini: view menyimpan query, bukan data. Jangan klik Edit, Copy, atau Delete pada hasil view.</b>
+</div>
+
+</body>
+</html>
